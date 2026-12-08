@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", system-ui, sans-serif;
+  color: #f1f1f8;
+  background: radial-gradient(circle at 20% 0%, #3b2f7a 0%, #1b1b33 45%, #101022 100%);
+  background-attachment: fixed;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 0 0 8px;
+  background: linear-gradient(90deg, #ffd86f, #fc6262, #8f7bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Contrôles ---------- */
+.controls, .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+button, select, input {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+select option { color: #111; }
+input::placeholder { color: rgba(255, 255, 255, 0.5); }
+input:focus, select:focus { border-color: #8f7bff; box-shadow: 0 0 0 3px rgba(143, 123, 255, 0.3); }
+
+button {
+  background: linear-gradient(135deg, #8f7bff, #6c63ff);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(108, 99, 255, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(108, 99, 255, 0.55); }
+button:active:not(:disabled) { transform: translateY(0); }
+button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- Statistiques ---------- */
+.stats span {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  font-weight: 600;
+}
+
+.message {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(255, 90, 90, 0.15);
+  border: 1px solid rgba(255, 90, 90, 0.4);
+  color: #ffb3b3;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ---------- Plateau ---------- */
+.board {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 26px 0;
+  padding: 20px 10px 0;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.tower {
+  position: relative;
+  width: 32%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-radius: 14px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.tower:hover { background: rgba(255, 255, 255, 0.04); }
+.tower.over {
+  background: rgba(143, 123, 255, 0.18);
+  box-shadow: inset 0 0 0 2px rgba(143, 123, 255, 0.6);
+}
+
+.pole {
+  position: absolute;
+  bottom: 14px;
+  width: 12px;
+  height: 250px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(90deg, #8a8aa3, #e8e8f5 50%, #8a8aa3);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.disks {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.disk {
+  position: relative;
+  height: 24px;
+  margin-top: 3px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  animation: drop 0.25s ease-out;
+}
+/* reflet brillant sur chaque disque */
+.disk::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 10%;
+  width: 80%;
+  height: 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+@keyframes drop {
+  from { transform: translateY(-40px); opacity: 0.2; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.disk.draggable { cursor: grab; transition: transform 0.15s, filter 0.15s; }
+.disk.draggable:hover { transform: scale(1.05); filter: brightness(1.15); }
+.disk.draggable:active { cursor: grabbing; opacity: 0.6; }
+
+.base {
+  width: 100%;
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #a5a5c0, #6b6b88);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Victoire ---------- */
+.win {
+  margin-bottom: 22px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 216, 111, 0.15), rgba(143, 123, 255, 0.18));
+  border: 1px solid rgba(255, 216, 111, 0.4);
+  animation: pop 0.4s ease-out;
+}
+.win h2 { margin-top: 0; }
+.win input { margin-right: 8px; }
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- Classement ---------- */
+.leaderboard {
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.leaderboard h2 { margin-top: 0; }
+.leaderboard ol { text-align: left; display: inline-block; padding-left: 24px; }
+.leaderboard li { margin: 6px 0; }
+.leaderboard li:first-child { color: #ffd86f; font-weight: 600; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  h1 { font-size: 1.7rem; }
+  .tower { height: 240px; }
+  .pole { height: 195px; }
+  .disk { height: 20px; }
+}
